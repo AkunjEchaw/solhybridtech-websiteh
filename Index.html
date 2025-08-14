@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solhybridtech - Digital Growth Solutions for Small Businesses</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'premium-blue': '#0f172a',
+                        'premium-accent': '#1e293b',
+                        'premium-light': '#334155',
+                        'premium-gold': '#fbbf24',
+                        'premium-silver': '#e2e8f0',
+                    },
+                    fontFamily: {
+                        'premium': ['SF Pro Display', 'Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0f172a;
+            color: #ffffff;
+        }
+        
+        /* Premium Navigation */
+        .premium-nav {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .premium-nav.scrolled {
+            background: rgba(15, 23, 42, 0.95);
+            box-shadow: 
+                0 16px 64px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Premium Hero Background */
+        .hero-premium {
+            background: 
+                radial-gradient(ellipse at top, rgba(251, 191, 36, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at bottom, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+                linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-premium::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(251, 191, 36, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(59, 130, 246, 0.1) 0%, transparent 50%);
+            animation: backgroundShift 20s ease-in-out infinite;
+        }
+        
+        /* Premium Service Cards */
+        .service-card-premium {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 2.5rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 16px 32px rgba(0, 0, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+        
+        .service-card-premium::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.05), transparent);
+            transition: left 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .service-card-premium:hover {
+            transform: translateY(-12px) scale(1.02);
+            border-color: rgba(251, 191, 36, 0.3);
+            box-shadow: 
+                0 32px 64px rgba(0, 0, 0, 0.3),
+                0 0 40px rgba(251, 191, 36, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+        
+        .service-card-premium:hover::before {
+            left: 100%;
+        }
+        
+        /* Premium Buttons */
+        .btn-premium {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            border-radius: 16px;
+            padding: 1rem 2rem;
+            font-weight: 600;
+            letter-spacing: 0.025em;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 8px 25px rgba(251, 191, 36, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+        
+        .btn-premium::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .btn-premium:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 
+                0 16px 40px rgba(251, 191, 36, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-premium:hover::before {
+            left: 100%;
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 1rem 2rem;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 
+                0 8px 25px rgba(0, 0, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 
+                0 16px 40px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Premium Sections */
+        .section-premium {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        /* Premium Form */
+        .form-premium {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: 
+                0 32px 64px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+        
+        .input-premium {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            color: #ffffff;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .input-premium option {
+            background: #1e293b;
+            color: #ffffff;
+        }
+        
+        .input-premium:focus {
+            outline: none;
+            border-color: rgba(251, 191, 36, 0.5);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 
+                0 0 20px rgba(251, 191, 36, 0.2),
+                inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .input-premium::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        /* Premium Animations */
+        .section-fade {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .section-fade.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .stagger-animation {
+            animation-delay: var(--delay, 0s);
+        }
+        
+        /* Premium Gradient Text */
+        .gradient-text-premium {
+            background: linear-gradient(135deg, #fbbf24 0%, #3b82f6 50%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% 200%;
+            animation: gradientShift 4s ease-in-out infinite;
+        }
+        
+        /* WhatsApp Float Premium */
+        .whatsapp-float-premium {
+            position: fixed;
+            width: 70px;
+            height: 70px;
+            bottom: 40px;
+            right: 40px;
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 
+                0 8px 25px rgba(37, 211, 102, 0.3),
+                0 4px 12px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .whatsapp-float-premium:hover {
+            transform: translateY(-4px) scale(1.1);
+            box-shadow: 
+                0 16px 40px rgba(37, 211, 102, 0.4),
+                0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Premium Keyframes */
+        @keyframes backgroundShift {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .service-card-premium {
+                padding: 2rem;
+            }
+            
+            .form-premium {
+                padding: 2rem;
+                margin: 1rem;
+            }
+            
+            .whatsapp-float-premium {
+                width: 60px;
+                height: 60px;
+                bottom: 30px;
+                right: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/237620779577?text=Hello%20Solhybridtech!%20I'm%20interested%20in%20your%20digital%20services." 
+       target="_blank" class="whatsapp-float-premium" title="Chat with us on WhatsApp">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.516"/>
+        </svg>
+    </a>
+
+    <!-- Navigation -->
+    <nav class="premium-nav fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center">
+                    <h1 class="text-3xl font-bold gradient-text-premium">Solhybridtech</h1>
+                    <span class="ml-3 text-sm text-gray-300 hidden sm:inline">Solutions Hybrid Consultancy</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#services" class="text-gray-300 hover:text-premium-gold transition-colors font-medium">Services</a>
+                    <a href="#gbp-details" class="text-gray-300 hover:text-premium-gold transition-colors font-medium">GBP Optimization</a>
+                    <a href="#azure" class="text-gray-300 hover:text-premium-gold transition-colors font-medium">Azure Training</a>
+                    <a href="#" onclick="showBlogPage()" class="text-gray-300 hover:text-premium-gold transition-colors font-medium">Blog</a>
+                    <a href="#portfolio" class="text-gray-300 hover:text-premium-gold transition-colors font-medium">Portfolio</a>
+                    <a href="#contact" class="text-gray-300 hover:text-premium-gold transition-colors font-medium">Contact</a>
+                </div>
+                <button class="md:hidden text-gray-300">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-premium min-h-screen flex items-center justify-center text-white relative">
+        <div class="max-w-6xl mx-auto text-center px-4 sm:px-6 lg:px-8 relative z-10">
+            <h1 class="text-6xl md:text-8xl font-bold mb-8 leading-tight section-fade">
+                Helping Small Businesses 
+                <span class="gradient-text-premium">Grow Online</span> 
+                with Digital Tools That Work
+            </h1>
+            <p class="text-xl md:text-2xl mb-12 text-gray-300 max-w-4xl mx-auto section-fade" style="--delay: 0.2s">
+                From websites to ads – we simplify digital transformation for sustainable growth and measurable results.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-6 justify-center section-fade" style="--delay: 0.4s">
+                <button onclick="scrollToSection('gbp-review')" class="btn-premium text-white inline-flex items-center justify-center text-lg">
+                    Get Free GBP Review
+                    <svg class="ml-3 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                    </svg>
+                </button>
+                <button onclick="scrollToSection('contact')" class="btn-secondary text-white text-lg">
+                    Start Your Journey
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 section-premium relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20 section-fade">
+                <h2 class="text-5xl font-bold gradient-text-premium mb-6">Our Services</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">Complete digital solutions designed to transform your business presence and drive sustainable growth</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card-premium section-fade stagger-animation" style="--delay: 0.1s">
+                    <div class="text-5xl mb-6">✅</div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">Google Business Profile Optimization</h3>
+                    <p class="text-gray-300 leading-relaxed">Maximize your local search visibility with comprehensive GBP optimization, review management, and local SEO strategies that drive foot traffic and phone calls.</p>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="service-card-premium section-fade stagger-animation" style="--delay: 0.2s">
+                    <div class="text-5xl mb-6">📈</div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">Google Ads Setup & Management</h3>
+                    <p class="text-gray-300 leading-relaxed">Strategic ad campaigns with precise targeting, continuous optimization, and detailed reporting to maximize your ROI and generate quality leads consistently.</p>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="service-card-premium section-fade stagger-animation" style="--delay: 0.3s">
+                    <div class="text-5xl mb-6">🖥️</div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">Static Website Design</h3>
+                    <p class="text-gray-300 leading-relaxed">Beautiful, fast-loading, mobile-responsive websites with professional designs, optimized for conversions and exceptional user experience.</p>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="service-card-premium section-fade stagger-animation" style="--delay: 0.4s">
+                    <div class="text-5xl mb-6">🎨</div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">Graphic Design</h3>
+                    <p class="text-gray-300 leading-relaxed">Eye-catching flyers, banners, social media graphics, and marketing materials that maintain brand consistency and drive engagement across all platforms.</p>
+                </div>
+                
+                <!-- Service 5 -->
+                <div class="service-card-premium section-fade stagger-animation" style="--delay: 0.5s">
+                    <div class="text-5xl mb-6">🔖</div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">Complete Branding</h3>
+                    <p class="text-gray-300 leading-relaxed">Professional brand identity packages including custom logos, typography systems, color palettes, and brand guidelines for consistent market presence.</p>
+                </div>
+                
+                <!-- Service 6 -->
+                <div class="service-card-premium section-fade stagger-animation" style="--delay: 0.6s">
+                    <div class="text-5xl mb-6">☁️</div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">Azure Cloud Solutions</h3>
+                    <p class="text-gray-300 leading-relaxed">Comprehensive cloud training and business solutions for Microsoft Azure, from certification prep to enterprise cloud migration and optimization.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Page (Hidden by default) -->
+    <div id="blog-page" class="hidden min-h-screen pt-20">
+        <section class="py-24 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-8">
+                    <button onclick="showHomePage()" class="text-premium-gold hover:text-yellow-300 font-medium transition-colors mb-6 inline-flex items-center">
+                        ← Back to Home
+                    </button>
+                    <h1 class="text-5xl font-bold gradient-text-premium mb-6">Digital Growth Insights</h1>
+                    <p class="text-xl text-gray-300 max-w-3xl mx-auto">Expert insights, strategies, and tips to help your business thrive in the digital landscape</p>
+                </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Blog Post 1 -->
+                <article class="service-card-premium section-fade stagger-animation blog-post" style="--delay: 0.1s" data-post="1">
+                    <div class="text-4xl mb-4">🚀</div>
+                    <h3 class="text-xl font-bold mb-3 text-white">10 Ways Google Business Profile Boosts Local SEO in 2025</h3>
+                    <p class="text-gray-300 text-sm mb-4">January 15, 2025 • 5 min read</p>
+                    <div class="blog-preview">
+                        <p class="text-gray-300 leading-relaxed mb-6">Discover the latest strategies to optimize your Google Business Profile for maximum local search visibility and customer engagement...</p>
+                    </div>
+                    <div class="blog-full hidden">
+                        <p class="text-gray-300 leading-relaxed mb-4">Your Google Business Profile (GBP) is one of the most powerful tools for local SEO success. Here are 10 proven strategies to maximize your local search visibility:</p>
+                        <h4 class="text-lg font-semibold text-white mb-3">1. Complete Every Section</h4>
+                        <p class="text-gray-300 leading-relaxed mb-4">Fill out 100% of your profile including business hours, phone number, website, and detailed business description. Google rewards complete profiles with better rankings.</p>
+                        <h4 class="text-lg font-semibold text-white mb-3">2. Optimize Your Business Description</h4>
+                        <p class="text-gray-300 leading-relaxed mb-4">Use relevant keywords naturally in your business description. Focus on services you offer and areas you serve.</p>
+                        <h4 class="text-lg font-semibold text-white mb-3">3. Add High-Quality Photos</h4>
+                        <p class="text-gray-300 leading-relaxed mb-4">Upload professional photos of your business, products, and team. Businesses with photos receive 42% more requests for directions and 35% more click-throughs.</p>
+                        <h4 class="text-lg font-semibold text-white mb-3">4. Encourage Customer Reviews</h4>
+                        <p class="text-gray-300 leading-relaxed mb-4">Actively ask satisfied customers to leave reviews. Respond to all reviews professionally and promptly.</p>
+                        <h4 class="text-lg font-semibold text-white mb-3">5. Post Regular Updates</h4>
+                        <p class="text-gray-300 leading-relaxed mb-6">Share news, offers, and events through Google Posts to keep your profile active and engaging.</p>
+                    </div>
+                    <button class="read-more-btn text-premium-gold hover:text-yellow-300 font-medium transition-colors">Read More →</button>
+                </article>
+                
+                <!-- Blog Post 2 -->
+                <article class="service-card-premium section-fade stagger-animation blog-post" style="--delay: 0.2s" data-post="2">
+                    <div class="text-4xl mb-4">💡</div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Small Business Digital Marketing: Complete 2025 Guide</h3>
+                    <p class="text-gray-300 text-sm mb-4">January 12, 2025 • 8 min read</p>
+                    <div class="blog-preview">
+                        <p class="text-gray-300 leading-relaxed mb-6">A comprehensive roadmap for small businesses to navigate digital marketing, from social media to paid advertising...</p>
+                    </div>
+                    <div class="blog-full hidden">
+                        <p class="text-gray-300 leading-relaxed mb-4">Digital marketing can seem overwhelming for small businesses, but with the right strategy, it becomes your most powerful growth tool.</p>
+                        <h4 class="text-lg font-semibold text-white mb-3">Start with Your Foundation</h4>
+                        <p class="text-gray-300 leading-relaxed mb-4">Before diving into tactics, establish your digital presence with a professional website and optimized Google Business Profile.</p>
+                        <h4 class="text-lg font-semibold text-white mb-3">Social Media Strategy</h4>
+                        <p class="text-gray-300 leading-relaxed mb-4">Choose 2-3 platforms where your customers spend time. Focus on consistent, valuable content rather than being everywhere.</p>
+                        <h4 class="text-lg font-semibold text-white mb-3">Email Marketing</h4>
+                        <p class="text-gray-300 leading-relaxed mb-4">Build an email list from day one. Email marketing has the highest ROI of any digital marketing channel at $42 for every $1 spent.</p>
+                        <h4 class="text-lg font-semibold text-white mb-3">Paid Advertising</h4>
+                        <p class="text-gray-300 leading-relaxed mb-6">Start small with Google Ads targeting local keywords. Test, measure, and scale what works.</p>
+                    </div>
+                    <button class="read-more-btn text-premium-gold hover:text-yellow-300 font-medium transition-colors">Read More →</button>
+                </article>
+                
+                <!-- Blog Post 3 -->
+                <article class="service-card-premium section-fade stagger-animation blog-post" style="--delay: 0.3s" data-post="3">
+                    <div class="text-4xl mb-4">📊</div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Google Ads vs Facebook Ads: Which is Better for Small Business?</h3>
+                    <p class="text-gray-300 text-sm mb-4">January 10, 2025 • 6 min read</p>
+                    <div class="blog-preview">
+                        <p class="text-gray-300 leading-relaxed mb-6">Compare the pros and cons of Google Ads and Facebook Ads to determine the best advertising platform for your business...</p>
+                    </div>
+                    <div class="blog-full hidden">
+                        <p class="text-gray-300 leading-relaxed mb-4">Choosing between Google Ads and Facebook Ads depends on your business goals, target audience, and budget.</p>
+                        <h4 class="text-lg font-semibold text-white mb-3">Google Ads: Intent-Based Marketing</h4>
+                        <p class="text-gray-300 leading-relaxed mb-4">Google Ads targets people actively searching for your products or services. Higher intent means better conversion rates but higher costs.</p>
+                        <h4 class="text-lg font-semibold text-white mb-3">Facebook Ads: Interest-Based Marketing</h4>
+                        <p class="text-gray-300 leading-relaxed mb-4">Facebook Ads excel at targeting based on demographics, interests, and behaviors. Great for brand awareness and reaching new audiences.</p>
+                        <h4 class="text-lg font-semibold text-white mb-3">Cost Comparison</h4>
+                        <p class="text-gray-300 leading-relaxed mb-4">Facebook Ads typically have lower cost-per-click but may require more touches to convert. Google Ads cost more but often convert faster.</p>
+                        <h4 class="text-lg font-semibold text-white mb-3">Our Recommendation</h4>
+                        <p class="text-gray-300 leading-relaxed mb-6">Start with Google Ads for immediate results, then add Facebook Ads for broader reach and retargeting.</p>
+                    </div>
+                    <button class="read-more-btn text-premium-gold hover:text-yellow-300 font-medium transition-colors">Read More →</button>
+                </article>
+                
+                <!-- Blog Post 4 -->
+                <article class="service-card-premium section-fade stagger-animation blog-post" style="--delay: 0.4s" data-post="4">
+                    <div class="text-4xl mb-4">🎯</div>
+                    <h3 class="text-xl font-bold mb-3 text-white">5 Website Design Mistakes That Kill Conversions</h3>
+                    <p class="text-gray-300 text-sm mb-4">January 8, 2025 • 4 min read</p>
+                    <div class="blog-preview">
+                        <p class="text-gray-300 leading-relaxed mb-6">Learn about common website design pitfalls that drive customers away and how to fix them for better conversion rates...</p>
+                    </div>
+                    <div class="blog-full hidden">
+                        <p class="text-gray-300 leading-relaxed mb-4">Your website design directly impacts your conversion rates. Avoid these common mistakes that cost businesses thousands in lost revenue:</p>
+                        <h4 class="text-lg font-semibold text-white mb-3">1. Slow Loading Speed</h4>
+                        <p class="text-gray-300 leading-relaxed mb-4">40% of visitors leave if your site takes more than 3 seconds to load. Optimize images and use fast hosting.</p>
+                        <h4 class="text-lg font-semibold text-white mb-3">2. Unclear Value Proposition</h4>
+                        <p class="text-gray-300 leading-relaxed mb-4">Visitors should understand what you do and why they should choose you within 5 seconds of landing on your site.</p>
+                        <h4 class="text-lg font-semibold text-white mb-3">3. Poor Mobile Experience</h4>
+                        <p class="text-gray-300 leading-relaxed mb-4">60% of web traffic is mobile. If your site isn't mobile-optimized, you're losing more than half your potential customers.</p>
+                        <h4 class="text-lg font-semibold text-white mb-3">4. Weak Call-to-Actions</h4>
+                        <p class="text-gray-300 leading-relaxed mb-4">Use clear, action-oriented buttons like "Get Free Quote" instead of generic "Submit" or "Click Here".</p>
+                        <h4 class="text-lg font-semibold text-white mb-3">5. Too Many Choices</h4>
+                        <p class="text-gray-300 leading-relaxed mb-6">Decision paralysis is real. Limit options and guide visitors toward your primary conversion goal.</p>
+                    </div>
+                    <button class="read-more-btn text-premium-gold hover:text-yellow-300 font-medium transition-colors">Read More →</button>
+                </article>
+                
+                <!-- Blog Post 5 -->
+                <article class="service-card-premium section-fade stagger-animation blog-post" style="--delay: 0.5s" data-post="5">
+                    <div class="text-4xl mb-4">☁️</div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Why Every Business Should Consider Microsoft Azure in 2025</h3>
+                    <p class="text-gray-300 text-sm mb-4">January 5, 2025 • 7 min read</p>
+                    <div class="blog-preview">
+                        <p class="text-gray-300 leading-relaxed mb-6">Explore the benefits of cloud computing and how Microsoft Azure can transform your business operations and reduce costs...</p>
+                    </div>
+                    <div class="blog-full hidden">
+                        <p class="text-gray-300 leading-relaxed mb-4">Cloud computing isn't just for tech giants anymore. Small and medium businesses are discovering Azure's transformative power.</p>
+                        <h4 class="text-lg font-semibold text-white mb-3">Cost Savings</h4>
+                        <p class="text-gray-300 leading-relaxed mb-4">Eliminate expensive hardware purchases and maintenance. Pay only for what you use with Azure's flexible pricing.</p>
+                        <h4 class="text-lg font-semibold text-white mb-3">Enhanced Security</h4>
+                        <p class="text-gray-300 leading-relaxed mb-4">Azure provides enterprise-grade security that most small businesses can't afford to implement on their own.</p>
+                        <h4 class="text-lg font-semibold text-white mb-3">Scalability</h4>
+                        <p class="text-gray-300 leading-relaxed mb-4">Scale resources up or down instantly based on demand. Perfect for seasonal businesses or rapid growth.</p>
+                        <h4 class="text-lg font-semibold text-white mb-3">Remote Work Ready</h4>
+                        <p class="text-gray-300 leading-relaxed mb-4">Enable secure remote access to business applications and data from anywhere in the world.</p>
+                        <h4 class="text-lg font-semibold text-white mb-3">Getting Started</h4>
+                        <p class="text-gray-300 leading-relaxed mb-6">Start with Azure's free tier and basic services. Our team can help you migrate and optimize your setup.</p>
+                    </div>
+                    <button class="read-more-btn text-premium-gold hover:text-yellow-300 font-medium transition-colors">Read More →</button>
+                </article>
+                
+                <!-- Blog Post 6 -->
+                <article class="service-card-premium section-fade stagger-animation blog-post" style="--delay: 0.6s" data-post="6">
+                    <div class="text-4xl mb-4">📱</div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Mobile-First Design: Why Your Website Must Be Mobile-Optimized</h3>
+                    <p class="text-gray-300 text-sm mb-4">January 3, 2025 • 5 min read</p>
+                    <div class="blog-preview">
+                        <p class="text-gray-300 leading-relaxed mb-6">With mobile traffic dominating, learn why mobile-first design is crucial and how to optimize your website for mobile users...</p>
+                    </div>
+                    <div class="blog-full hidden">
+                        <p class="text-gray-300 leading-relaxed mb-4">Mobile-first design isn't optional anymore—it's essential for business success in 2025.</p>
+                        <h4 class="text-lg font-semibold text-white mb-3">The Mobile Reality</h4>
+                        <p class="text-gray-300 leading-relaxed mb-4">Over 60% of web searches happen on mobile devices. Google uses mobile-first indexing, meaning your mobile site determines your search rankings.</p>
+                        <h4 class="text-lg font-semibold text-white mb-3">Key Mobile Optimization Elements</h4>
+                        <p class="text-gray-300 leading-relaxed mb-4">Fast loading speeds, thumb-friendly navigation, readable text without zooming, and easy-to-tap buttons are non-negotiable.</p>
+                        <h4 class="text-lg font-semibold text-white mb-3">Testing Your Mobile Experience</h4>
+                        <p class="text-gray-300 leading-relaxed mb-4">Use Google's Mobile-Friendly Test tool and regularly test your site on actual mobile devices.</p>
+                        <h4 class="text-lg font-semibold text-white mb-3">Common Mobile Mistakes</h4>
+                        <p class="text-gray-300 leading-relaxed mb-6">Tiny text, buttons too close together, slow loading images, and pop-ups that can't be closed easily.</p>
+                    </div>
+                    <button class="read-more-btn text-premium-gold hover:text-yellow-300 font-medium transition-colors">Read More →</button>
+                </article>
+                
+                <!-- Blog Post 7 -->
+                <article class="service-card-premium section-fade stagger-animation blog-post" style="--delay: 0.7s" data-post="7">
+                    <div class="text-4xl mb-4">🔍</div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Local SEO Checklist: 15 Steps to Dominate Local Search</h3>
+                    <p class="text-gray-300 text-sm mb-4">December 30, 2024 • 9 min read</p>
+                    <div class="blog-preview">
+                        <p class="text-gray-300 leading-relaxed mb-6">A comprehensive checklist to improve your local search rankings and attract more customers from your local area...</p>
+                    </div>
+                    <div class="blog-full hidden">
+                        <p class="text-gray-300 leading-relaxed mb-4">Local SEO helps your business appear when people search for services "near me." Follow this checklist for local search dominance:</p>
+                        <h4 class="text-lg font-semibold text-white mb-3">Google Business Profile Optimization</h4>
+                        <p class="text-gray-300 leading-relaxed mb-4">✓ Claim and verify your listing<br>✓ Complete all profile sections<br>✓ Add high-quality photos<br>✓ Collect and respond to reviews</p>
+                        <h4 class="text-lg font-semibold text-white mb-3">Website Optimization</h4>
+                        <p class="text-gray-300 leading-relaxed mb-4">✓ Include location in title tags<br>✓ Create location-specific pages<br>✓ Add schema markup<br>✓ Optimize for mobile</p>
+                        <h4 class="text-lg font-semibold text-white mb-3">Citation Building</h4>
+                        <p class="text-gray-300 leading-relaxed mb-4">✓ List on major directories<br>✓ Ensure NAP consistency<br>✓ Get industry-specific listings</p>
+                        <h4 class="text-lg font-semibold text-white mb-3">Content Strategy</h4>
+                        <p class="text-gray-300 leading-relaxed mb-6">✓ Create local content<br>✓ Use local keywords<br>✓ Showcase local involvement</p>
+                    </div>
+                    <button class="read-more-btn text-premium-gold hover:text-yellow-300 font-medium transition-colors">Read More →</button>
+                </article>
+                
+                <!-- Blog Post 8 -->
+                <article class="service-card-premium section-fade stagger-animation blog-post" style="--delay: 0.8s" data-post="8">
+                    <div class="text-4xl mb-4">💰</div>
+                    <h3 class="text-xl font-bold mb-3 text-white">ROI Tracking: How to Measure Your Digital Marketing Success</h3>
+                    <p class="text-gray-300 text-sm mb-4">December 28, 2024 • 6 min read</p>
+                    <div class="blog-preview">
+                        <p class="text-gray-300 leading-relaxed mb-6">Learn how to track and measure the return on investment of your digital marketing efforts with practical tools and metrics...</p>
+                    </div>
+                    <div class="blog-full hidden">
+                        <p class="text-gray-300 leading-relaxed mb-4">Without proper tracking, you're flying blind with your marketing budget. Here's how to measure what matters:</p>
+                        <h4 class="text-lg font-semibold text-white mb-3">Essential Metrics to Track</h4>
+                        <p class="text-gray-300 leading-relaxed mb-4">Customer Acquisition Cost (CAC), Lifetime Value (LTV), conversion rates, and attribution across channels.</p>
+                        <h4 class="text-lg font-semibold text-white mb-3">Tools You Need</h4>
+                        <p class="text-gray-300 leading-relaxed mb-4">Google Analytics 4, Google Ads conversion tracking, Facebook Pixel, and CRM integration for complete visibility.</p>
+                        <h4 class="text-lg font-semibold text-white mb-3">Setting Up Conversion Tracking</h4>
+                        <p class="text-gray-300 leading-relaxed mb-4">Define what counts as a conversion, set up goal tracking, and implement proper attribution models.</p>
+                        <h4 class="text-lg font-semibold text-white mb-3">Calculating ROI</h4>
+                        <p class="text-gray-300 leading-relaxed mb-4">ROI = (Revenue - Marketing Cost) / Marketing Cost × 100. Track this monthly and by channel.</p>
+                        <h4 class="text-lg font-semibold text-white mb-3">Making Data-Driven Decisions</h4>
+                        <p class="text-gray-300 leading-relaxed mb-6">Use your data to double down on what works and eliminate what doesn't. Test, measure, optimize, repeat.</p>
+                    </div>
+                    <button class="read-more-btn text-premium-gold hover:text-yellow-300 font-medium transition-colors">Read More →</button>
+                </article>
+                
+                <!-- Blog Post 9 -->
+                <article class="service-card-premium section-fade stagger-animation blog-post" style="--delay: 0.9s" data-post="9">
+                    <div class="text-4xl mb-4">🎨</div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Brand Identity 101: Creating a Memorable Brand for Your Business</h3>
+                    <p class="text-gray-300 text-sm mb-4">December 25, 2024 • 7 min read</p>
+                    <div class="blog-preview">
+                        <p class="text-gray-300 leading-relaxed mb-6">Discover the essential elements of brand identity and how to create a cohesive brand that resonates with your target audience...</p>
+                    </div>
+                    <div class="blog-full hidden">
+                        <p class="text-gray-300 leading-relaxed mb-4">Your brand identity is more than just a logo—it's the complete visual and emotional experience customers have with your business.</p>
+                        <h4 class="text-lg font-semibold text-white mb-3">Core Brand Elements</h4>
+                        <p class="text-gray-300 leading-relaxed mb-4">Logo, color palette, typography, imagery style, voice and tone, and brand messaging all work together to create recognition.</p>
+                        <h4 class="text-lg font-semibold text-white mb-3">Understanding Your Audience</h4>
+                        <p class="text-gray-300 leading-relaxed mb-4">Research your target customers' preferences, values, and pain points. Your brand should speak directly to them.</p>
+                        <h4 class="text-lg font-semibold text-white mb-3">Consistency is Key</h4>
+                        <p class="text-gray-300 leading-relaxed mb-4">Use the same colors, fonts, and messaging across all touchpoints—website, social media, business cards, and signage.</p>
+                        <h4 class="text-lg font-semibold text-white mb-3">Brand Guidelines</h4>
+                        <p class="text-gray-300 leading-relaxed mb-4">Create a brand style guide documenting logo usage, color codes, font specifications, and voice guidelines.</p>
+                        <h4 class="text-lg font-semibold text-white mb-3">Evolution Over Time</h4>
+                        <p class="text-gray-300 leading-relaxed mb-6">Brands evolve, but changes should be strategic and gradual to maintain recognition and trust.</p>
+                    </div>
+                    <button class="read-more-btn text-premium-gold hover:text-yellow-300 font-medium transition-colors">Read More →</button>
+                </article>
+            </div>
+            
+                <!-- Load More Button -->
+                <div class="text-center mt-16 section-fade">
+                    <button class="btn-secondary text-white text-lg px-8 py-4">
+                        Load More Articles
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Main Home Page Content -->
+    <div id="home-page">
+
+    <!-- GBP Details Section -->
+    <section id="gbp-details" class="py-24 section-premium relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20 section-fade">
+                <h2 class="text-5xl font-bold gradient-text-premium mb-6">Google Business Profile Optimization</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">Transform your local search presence and attract more customers with our comprehensive GBP optimization service</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="section-fade">
+                    <h3 class="text-3xl font-bold mb-8 text-white">What's Included in Our GBP Service:</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="text-2xl">✅</div>
+                            <div>
+                                <h4 class="text-xl font-semibold text-white mb-2">Complete Profile Setup & Optimization</h4>
+                                <p class="text-gray-300">Full business information, categories, attributes, and keyword optimization</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="text-2xl">📸</div>
+                            <div>
+                                <h4 class="text-xl font-semibold text-white mb-2">Professional Photo Management</h4>
+                                <p class="text-gray-300">High-quality business photos, product images, and team photos</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="text-2xl">⭐</div>
+                            <div>
+                                <h4 class="text-xl font-semibold text-white mb-2">Review Management Strategy</h4>
+                                <p class="text-gray-300">Review generation campaigns and professional response management</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="text-2xl">📊</div>
+                            <div>
+                                <h4 class="text-xl font-semibold text-white mb-2">Performance Tracking & Reporting</h4>
+                                <p class="text-gray-300">Monthly insights, search performance, and customer action tracking</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-card-premium section-fade">
+                    <h3 class="text-2xl font-bold mb-6 text-white">Free GBP Audit Results:</h3>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-300">Profile Completeness</span>
+                            <span class="text-premium-gold font-bold">45%</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-300">Photo Quality Score</span>
+                            <span class="text-red-400 font-bold">32%</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-300">Review Response Rate</span>
+                            <span class="text-red-400 font-bold">12%</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-300">Local SEO Optimization</span>
+                            <span class="text-red-400 font-bold">28%</span>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <button onclick="scrollToSection('contact')" class="btn-premium text-white w-full text-lg py-4">
+                            Get Your Free GBP Audit
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Azure Section -->
+    <section id="azure" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20 section-fade">
+                <h2 class="text-5xl font-bold gradient-text-premium mb-6">Microsoft Azure Training & Solutions</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">Accelerate your cloud journey with expert Azure training and business solutions</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Azure Training -->
+                <div class="service-card-premium section-fade stagger-animation" style="--delay: 0.1s">
+                    <div class="text-5xl mb-6">🎓</div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">Azure Certification Training</h3>
+                    <p class="text-gray-300 leading-relaxed mb-6">Comprehensive training programs for Azure Fundamentals, Administrator, Developer, and Solutions Architect certifications.</p>
+                    <ul class="text-gray-300 space-y-2 text-sm">
+                        <li>• AZ-900: Azure Fundamentals</li>
+                        <li>• AZ-104: Azure Administrator</li>
+                        <li>• AZ-204: Azure Developer</li>
+                        <li>• AZ-305: Azure Solutions Architect</li>
+                    </ul>
+                </div>
+                
+                <!-- Cloud Migration -->
+                <div class="service-card-premium section-fade stagger-animation" style="--delay: 0.2s">
+                    <div class="text-5xl mb-6">☁️</div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">Cloud Migration Services</h3>
+                    <p class="text-gray-300 leading-relaxed mb-6">Seamless migration of your business applications and data to Microsoft Azure with minimal downtime.</p>
+                    <ul class="text-gray-300 space-y-2 text-sm">
+                        <li>• Migration Assessment</li>
+                        <li>• Application Modernization</li>
+                        <li>• Data Migration</li>
+                        <li>• Post-Migration Support</li>
+                    </ul>
+                </div>
+                
+                <!-- Azure Consulting -->
+                <div class="service-card-premium section-fade stagger-animation" style="--delay: 0.3s">
+                    <div class="text-5xl mb-6">🔧</div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">Azure Consulting</h3>
+                    <p class="text-gray-300 leading-relaxed mb-6">Strategic Azure consulting to optimize your cloud infrastructure, reduce costs, and improve performance.</p>
+                    <ul class="text-gray-300 space-y-2 text-sm">
+                        <li>• Architecture Design</li>
+                        <li>• Cost Optimization</li>
+                        <li>• Security Implementation</li>
+                        <li>• Performance Tuning</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="text-center mt-16 section-fade">
+                <button onclick="scrollToSection('contact')" class="btn-premium text-white text-xl px-12 py-5">
+                    Start Your Azure Journey
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-24 section-premium relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20 section-fade">
+                <h2 class="text-5xl font-bold gradient-text-premium mb-6">Featured Success Story</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">How we transformed Vactires' digital presence and drove exceptional growth</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <!-- Vactires Case Study -->
+                <div class="service-card-premium section-fade text-center">
+                    <div class="text-6xl mb-6">🚗</div>
+                    <h3 class="text-4xl font-bold mb-4 text-white">Vactires</h3>
+                    <p class="text-xl text-gray-300 mb-8">Premium Tire & Auto Services</p>
+                    <p class="text-lg text-gray-300 mb-12 max-w-2xl mx-auto">Complete digital transformation including Google Business Profile optimization, website design, and local SEO strategy for Cameroon's leading tire service provider.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                        <div class="text-center">
+                            <div class="text-4xl font-bold text-premium-gold mb-2">+450%</div>
+                            <p class="text-gray-300">Local Search Visibility</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl font-bold text-premium-gold mb-2">+320%</div>
+                            <p class="text-gray-300">Customer Inquiries</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl font-bold text-premium-gold mb-2">+280%</div>
+                            <p class="text-gray-300">Online Bookings</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-premium-accent rounded-2xl p-8 mb-8">
+                        <h4 class="text-2xl font-bold text-white mb-6">Services Delivered:</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+                            <div class="space-y-3">
+                                <div class="flex items-center space-x-3">
+                                    <div class="text-premium-gold">✓</div>
+                                    <span class="text-gray-300">Complete Google Business Profile Setup</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="text-premium-gold">✓</div>
+                                    <span class="text-gray-300">Professional Website Design</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="text-premium-gold">✓</div>
+                                    <span class="text-gray-300">Local SEO Optimization</span>
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex items-center space-x-3">
+                                    <div class="text-premium-gold">✓</div>
+                                    <span class="text-gray-300">Brand Identity & Logo Design</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="text-premium-gold">✓</div>
+                                    <span class="text-gray-300">Review Management System</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="text-premium-gold">✓</div>
+                                    <span class="text-gray-300">Google Ads Campaign Setup</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <blockquote class="text-xl italic text-gray-300 mb-8 max-w-3xl mx-auto">
+                        "Solhybridtech completely transformed our digital presence. We went from being invisible online to dominating local search results. Our customer base has grown tremendously, and we're now the go-to tire service in our area."
+                    </blockquote>
+                    
+                    <div class="text-center">
+                        <button onclick="scrollToSection('contact')" class="btn-premium text-white text-xl px-12 py-5">
+                            Get Similar Results for Your Business
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="contact" class="py-24 section-premium">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 section-fade">
+                <h2 class="text-5xl font-bold gradient-text-premium mb-6">Let's Start Your Growth Journey</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">Ready to transform your business with digital solutions that actually work? Get in touch today and let's discuss your goals.</p>
+            </div>
+            
+            <!-- Success Message -->
+            <div id="successMessage" class="hidden form-premium section-fade text-center mb-8">
+                <div class="text-green-400 text-6xl mb-6">✅</div>
+                <h3 class="text-4xl font-bold text-green-400 mb-6">Message Sent Successfully!</h3>
+                <p class="text-gray-300 text-xl">Thank you for your interest! We'll get back to you within 24 hours.</p>
+            </div>
+
+            <div id="contactFormContainer" class="form-premium section-fade">
+                <form id="contactForm" action="https://formsubmit.co/info@solhybridtech.com" method="POST" class="space-y-8">
+                    <!-- FormSubmit Configuration -->
+                    <input type="hidden" name="_subject" value="New Contact Form Submission - Solhybridtech">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_template" value="basic">
+                    <input type="hidden" name="_autoresponse" value="Thank you for contacting Solhybridtech! We'll get back to you within 24 hours.">
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <label for="name" class="block text-sm font-semibold text-gray-300 mb-3">Full Name *</label>
+                            <input type="text" id="name" name="name" required class="input-premium w-full text-lg">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-semibold text-gray-300 mb-3">Email Address *</label>
+                            <input type="email" id="email" name="email" required class="input-premium w-full text-lg">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="phone" class="block text-sm font-semibold text-gray-300 mb-3">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" class="input-premium w-full text-lg" placeholder="+237 XXX XXX XXX">
+                    </div>
+                    
+                    <div>
+                        <label for="service" class="block text-sm font-semibold text-gray-300 mb-3">Service Interested In *</label>
+                        <select id="service" name="service" required class="input-premium w-full text-lg">
+                            <option value="">Select a service...</option>
+                            <option value="Google Business Profile Optimization">Google Business Profile Optimization</option>
+                            <option value="Google Ads Setup & Management">Google Ads Setup & Management</option>
+                            <option value="Static Website Design">Static Website Design</option>
+                            <option value="Graphic Design">Graphic Design</option>
+                            <option value="Complete Branding">Complete Branding</option>
+                            <option value="Azure Cloud Solutions">Azure Cloud Solutions</option>
+                            <option value="Multiple Services">Multiple Services</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label for="message" class="block text-sm font-semibold text-gray-300 mb-3">Tell Us About Your Project *</label>
+                        <textarea id="message" name="message" rows="6" required 
+                                  class="input-premium w-full text-lg"
+                                  placeholder="Describe your business, current challenges, and what you'd like to achieve..."></textarea>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button type="submit" id="submitBtn" class="btn-premium text-premium-blue text-xl px-12 py-5">
+                            Send Message & Start Growing
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-premium-blue py-16 border-t border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h3 class="text-4xl font-bold gradient-text-premium mb-8">Solhybridtech</h3>
+                <div class="space-y-4 text-gray-300 mb-8">
+                    <p class="text-lg">Solutions Hybrid Consultancy Ltd</p>
+                    <div class="flex flex-col sm:flex-row justify-center items-center space-y-2 sm:space-y-0 sm:space-x-8">
+                        <a href="mailto:info@solhybridtech.com" class="text-premium-gold hover:text-yellow-300 transition-colors text-lg font-medium">
+                            info@solhybridtech.com
+                        </a>
+                        <a href="tel:+237620779577" class="text-premium-gold hover:text-yellow-300 transition-colors text-lg font-medium">
+                            +237 620 779 577
+                        </a>
+                    </div>
+                </div>
+                <div class="border-t border-gray-700 pt-8">
+                    <p class="text-gray-400">&copy; 2025 Solutions Hybrid Consultancy Ltd. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    </div>
+
+    <script>
+        // Smooth scrolling function
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                const navHeight = 80;
+                const elementPosition = element.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - navHeight;
+                
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        // Premium animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 100);
+                }
+            });
+        }, observerOptions);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const fadeElements = document.querySelectorAll('.section-fade');
+            fadeElements.forEach(el => observer.observe(el));
+        });
+
+        // Navigation scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('.premium-nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                scrollToSection(targetId);
+            });
+        });
+
+        // Page navigation functions
+        function showBlogPage() {
+            document.getElementById('home-page').classList.add('hidden');
+            document.getElementById('blog-page').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showHomePage() {
+            document.getElementById('blog-page').classList.add('hidden');
+            document.getElementById('home-page').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Blog post read more functionality
+        document.addEventListener('DOMContentLoaded', () => {
+            const readMoreBtns = document.querySelectorAll('.read-more-btn');
+            
+            readMoreBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const article = this.closest('.blog-post');
+                    const preview = article.querySelector('.blog-preview');
+                    const fullContent = article.querySelector('.blog-full');
+                    
+                    if (fullContent.classList.contains('hidden')) {
+                        // Show full content
+                        preview.classList.add('hidden');
+                        fullContent.classList.remove('hidden');
+                        this.textContent = 'Show Less ↑';
+                        
+                        // Smooth scroll to article
+                        article.scrollIntoView({ 
+                            behavior: 'smooth', 
+                            block: 'start',
+                            inline: 'nearest'
+                        });
+                    } else {
+                        // Show preview
+                        preview.classList.remove('hidden');
+                        fullContent.classList.add('hidden');
+                        this.textContent = 'Read More →';
+                    }
+                });
+            });
+        });
+
+        // Contact form functionality
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Prevent default form submission
+            
+            // Basic validation
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const service = document.getElementById('service').value;
+            const message = document.getElementById('message').value.trim();
+            
+            if (!name || !email || !service || !message) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            
+            // Change button text to show it's sending
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.textContent = 'Sending Message...';
+            submitBtn.disabled = true;
+            
+            // Create FormData object
+            const formData = new FormData(this);
+            
+            // Send form data using fetch for faster response
+            fetch('https://formsubmit.co/info@solhybridtech.com', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                // Show success message immediately
+                document.getElementById('contactFormContainer').classList.add('hidden');
+                document.getElementById('successMessage').classList.remove('hidden');
+                
+                // Scroll to success message
+                document.getElementById('successMessage').scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'center' 
+                });
+            })
+            .catch(error => {
+                // Reset button on error
+                submitBtn.textContent = 'Send Message & Start Growing';
+                submitBtn.disabled = false;
+                alert('There was an error sending your message. Please try again or contact us directly at info@solhybridtech.com');
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96f2249fb618071c',t:'MTc1NTE5MjIzOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
